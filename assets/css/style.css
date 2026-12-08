@@ -509,10 +509,10 @@ body.nav-open .nav-toggle span:nth-child(3) { transform: translateY(-6.4px) rota
   }
   .hero h1 { margin: 12px 0 18px; }
   .creed { font-size: 16.5px; line-height: 1.9; }
-  .hero-portrait { justify-self: start; width: min(250px, 62%); }
+  .hero-portrait { justify-self: start; width: min(215px, 56%); }
   .hero-shade {
     background:
-      linear-gradient(180deg, rgba(2, 13, 30, .96) 0%, rgba(3, 26, 56, .93) 55%, rgba(2, 13, 30, .96) 100%);
+      linear-gradient(180deg, rgba(2, 13, 30, .975) 0%, rgba(3, 24, 52, .965) 55%, rgba(2, 13, 30, .975) 100%);
   }
 
   .section { padding: 64px 0; }

@@ -291,7 +291,7 @@ def page_home():
   <div class="hero-shade"></div>
   <div class="wrap hero-inner">
     <div class="hero-copy">
-      <p class="eyebrow"><span class="dot"></span>{esc(SITE['site_en'])}</p>
+      <p class="eyebrow"><span class="dot"></span>REBUILDING KOREA PARTY</p>
       <h1>우리의 강령</h1>
       <p class="creed">{creed}</p>
       <div class="hero-actions">
