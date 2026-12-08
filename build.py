@@ -23,6 +23,7 @@ IMAGES = json.load(open(os.path.join(ROOT, "data", "images.json"), encoding="utf
 KST = timezone(timedelta(hours=9))
 BOARD_ORDER = ["notice", "team", "lets", "meet", "think"]
 BUILD_STAMP = datetime.now(KST).strftime("%Y-%m-%d")
+BUILD_VER = datetime.now(KST).strftime("%Y%m%d%H%M")
 
 
 def up(depth):
@@ -92,7 +93,7 @@ def head(title, desc, depth, canonical_path, og_image="hero-main.webp", body_cla
 <meta property="og:image" content="{esc(abs_url('assets/img/' + og_image))}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{asset('favicon.png', depth)}">
-<link rel="stylesheet" href="{up(depth)}assets/css/style.css">
+<link rel="stylesheet" href="{up(depth)}assets/css/style.css?v={BUILD_VER}">
 </head>
 <body class="{body_class}">
 <a class="skip-link" href="#main">본문 바로가기</a>
@@ -188,7 +189,7 @@ def footer(depth, recent):
   </div>
 </footer>
 <button class="to-top" id="toTop" aria-label="맨 위로">↑</button>
-<script src="{up(depth)}assets/js/site.js" defer></script>
+<script src="{up(depth)}assets/js/site.js?v={BUILD_VER}" defer></script>
 </body>
 </html>
 """
