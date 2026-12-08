@@ -1,0 +1,5 @@
+# 원본 이미지(빌드 입력)는 저장소에 올리지 않는다 — 로컬 work/ 에 보관
+src/
+__pycache__/
+tools/__pycache__/
+.DS_Store

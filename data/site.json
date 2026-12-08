@@ -1,0 +1,155 @@
+{
+ "site_name": "조국혁신당 미추홀구 지역위원회",
+ "site_short": "미추홀구 지역위원회",
+ "site_en": "Rebuilding Korea Party · Michuhol-gu Regional Committee",
+ "description": "조국혁신당 미추홀구 지역위원회 공식 홈페이지입니다.",
+ "keywords": "조국혁신당, 미추홀구, 지역위원회, 강화영, 미추크루, 가치하자, 가치만나, 가치생각",
+ "url": "https://kanghwayoung.github.io/homepage",
+ "domain": "kanghwayoung.com",
+ "preview": true,
+ "menus": [
+  {
+   "key": "home",
+   "ko": "미추홀구지역위원회",
+   "en": "HOME",
+   "path": "",
+   "desc": "지역위원회 소개와 강령",
+   "h1": ""
+  },
+  {
+   "key": "notice",
+   "ko": "NOTICE",
+   "en": "NOTICE",
+   "path": "notice/",
+   "desc": "지역위원회 공지사항",
+   "h1": "공지사항"
+  },
+  {
+   "key": "team",
+   "ko": "TEAM",
+   "en": "TEAM",
+   "path": "team/",
+   "desc": "상설위원회·특별위원회·동별협의회",
+   "h1": "지역위원회 조직"
+  },
+  {
+   "key": "lets",
+   "ko": "가치하자",
+   "en": "LET'S",
+   "path": "lets/",
+   "desc": "미추크루와 함께하는 지역 활동",
+   "h1": "가치하자"
+  },
+  {
+   "key": "meet",
+   "ko": "가치만나",
+   "en": "MEET",
+   "path": "meet/",
+   "desc": "당원과 주민이 만나는 자리",
+   "h1": "가치만나"
+  },
+  {
+   "key": "think",
+   "ko": "가치생각",
+   "en": "THINK",
+   "path": "think/",
+   "desc": "칼럼·카드뉴스·영상",
+   "h1": "가치생각"
+  }
+ ],
+ "links": {
+  "join": "https://rebuildingkoreaparty.kr/signup/agree-terms",
+  "party": "https://rebuildingkoreaparty.kr",
+  "youtube_party": "https://www.youtube.com/@rebuilding_k",
+  "youtube_personal": "https://www.youtube.com/@hy_k-m4k",
+  "blog": "https://blog.naver.com/hwayoung-k",
+  "kakao_open": "https://open.kakao.com/o/gtXM7IVi",
+  "naver_form": "https://form.naver.com/response/G7bLur0gLCCgOFWJTDQg0g",
+  "meet_apply": "https://naver.me/FuNP9y98",
+  "map_party": "https://kko.to/a2WmAo1n8V"
+ },
+ "creed": [
+  "우리는 모두가 함께 번영하는 대한민국의 미래를 위해",
+  "검찰독재를 종식하고,",
+  "민생경제를 회복하며,",
+  "시민으로서의 기본적인 삶을 보장받을 수 있도록",
+  "사회권을 강화하여",
+  "진정한 복지국가인 제7공화국을 열기 위해",
+  "새로운 정치를 시작한다."
+ ],
+ "home_cards": [
+  {
+   "img": "join-card.webp",
+   "alt": "조국혁신당 당원가입 안내",
+   "kicker": "입당",
+   "title": "당원은 이제까지, 입당으로 개혁동행",
+   "desc": "조국혁신당의 주권자로 함께해 주세요.",
+   "cta": "입당하기",
+   "url": "https://rebuildingkoreaparty.kr/signup/agree-terms"
+  },
+  {
+   "img": "tv-card.webp",
+   "alt": "조국혁신당 공식 유튜브 채널 불싸조TV",
+   "kicker": "유튜브",
+   "title": "불평등과 싸우는 조국혁신당 공식 유튜브 채널",
+   "desc": "정의로운 민주주의, 사회권 선진국, 그리고 국민의 안전과 권리를 지키는 정치를 약속합니다.",
+   "cta": "불싸조TV",
+   "url": "https://www.youtube.com/@rebuilding_k"
+  },
+  {
+   "img": "meet-card.webp",
+   "alt": "인천시당 송년모임 안내",
+   "kicker": "송년모임",
+   "title": "인천시당 송년모임",
+   "desc": "일시: 2026년 12월 26일 · 시간: 15:00~18:00 · 장소: 남동구 미래로 45 7층",
+   "cta": "참여신청",
+   "url": "https://naver.me/FuNP9y98"
+  },
+  {
+   "img": "chat-card.webp",
+   "alt": "지역당원 친목·소통 오픈채팅방 안내",
+   "kicker": "소통방",
+   "title": "친목 & 소통, 제1원칙 서로 친근하게",
+   "desc": "지역당원 친목·소통 오픈채팅방에서 크고 작은 공지와 이야기를 나눕니다.",
+   "cta": "입장하기",
+   "url": "https://open.kakao.com/o/gtXM7IVi"
+  }
+ ],
+ "crew": {
+  "img1": "michu-crew.webp",
+  "img1_alt": "We ♥ Michu MICHU CREW",
+  "img2": "pinwheel.webp",
+  "img2_alt": "우리 가치, 우리 같이",
+  "title": "미추홀에 진심인 사람들의 모임, 미추크루",
+  "desc": "『가치(같이) 하자』는 당원과 지역 주민이 함께하는 모든 지역 활동입니다. 거리 뿐 아니라 방치된 공간의 정비 활동(줍킹크루), 함께하는 취미활동(문화크루) — 무엇이든 활동 크루가 되어 즐겁고 의미 있는 영향력을 발휘해 주세요."
+ },
+ "team": {
+  "intro": "지역 위원회는 상설위원회 / 특별위원회 / 동별협의회가 있습니다.",
+  "lead": "네이버폼으로 작성을 원하시면 위의 QR코드를 인식해주세요.",
+  "committees": [
+   "동별협의회",
+   "선배시민위원회",
+   "노동위원회",
+   "문화예술특별위원회",
+   "대외협력위원회",
+   "청년위원회",
+   "장애인위원회",
+   "그밖의 상설위원회",
+   "소상공인위원회",
+   "여성위원회",
+   "대학생위원회",
+   "그밖의 특별위원회"
+  ],
+  "form_note": "이름·연락처와 함께 미추홀구 당원 여부, 지원(추천)하실 위원회를 고르실 수 있습니다. 위원회는 복수 선택이 가능합니다.",
+  "form_points": [
+   "1. 이름",
+   "2. 연락처",
+   "3. 미추홀구 당원이십니까 (타지역 당원도 지원 가능, 미추홀구 당원 우선)",
+   "4. 상설위원회 위원장 지원(복수선택 가능)",
+   "5. 지원 혹은 추천 이유",
+   "6. 개인정보 수집 및 이용 동의"
+  ]
+ },
+ "footer_note": "미추홀구 지역위원회의 소식과 기록을 모읍니다.",
+ "copyright": "Copyright © 2026 Rebuilding Korea Party Michuhol-gu Regional Committee. All rights reserved."
+}
