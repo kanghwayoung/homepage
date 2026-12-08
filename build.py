@@ -335,7 +335,7 @@ def page_home():
 
 <section class="section">
   <div class="wrap">
-    {section_head('가치생각', '가치생각', 'think/', depth, sub='칼럼 · 카드뉴스 · 영상')}
+    {section_head('THINK', '가치생각', 'think/', depth, sub='칼럼 · 카드뉴스 · 영상')}
     <div class="card-grid">{think_cards}
     </div>
   </div>
@@ -343,7 +343,7 @@ def page_home():
 
 <section class="section section-soft">
   <div class="wrap">
-    {section_head('가치하자', '가치하자', 'lets/', depth, sub='미추크루와 함께하는 지역 활동')}
+    {section_head("LET'S", '가치하자', 'lets/', depth, sub='미추크루와 함께하는 지역 활동')}
     <div class="card-grid">{lets_cards}
     </div>
   </div>
@@ -359,7 +359,7 @@ def page_home():
 
 <section class="section section-soft">
   <div class="wrap">
-    {section_head('가치만나', '가치만나', 'meet/', depth, sub='당원과 주민이 만나는 자리')}
+    {section_head('MEET', '가치만나', 'meet/', depth, sub='당원과 주민이 만나는 자리')}
     <div class="card-grid">{meet_cards}
     </div>
   </div>
