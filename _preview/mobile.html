@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<title>mobile preview</title>
+<style>
+  html,body{margin:0;background:#e9edf3;font-family:sans-serif}
+  #vp{width:390px;height:844px;border:0;display:block;background:#fff;margin:0 auto}
+</style>
+</head>
+<body>
+<iframe id="vp" title="mobile preview"></iframe>
+<script>
+  var q = new URLSearchParams(location.search);
+  var frame = document.getElementById("vp");
+  var y = parseInt(q.get("y") || "0", 10);
+  var h = parseInt(q.get("h") || "844", 10);
+  frame.style.height = h + "px";
+  frame.src = q.get("p") || "/homepage/";
+  frame.addEventListener("load", function () {
+    try { frame.contentWindow.scrollTo(0, y); } catch (e) {}
+  });
+</script>
+</body>
+</html>
