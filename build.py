@@ -51,7 +51,7 @@ def esc(s):
 def plain(fragment, limit=200):
     t = re.sub(r"<[^>]+>", " ", fragment)
     t = html.unescape(re.sub(r"\s+", " ", t)).strip()
-    return t[:limit]
+    return t[:limit].rstrip() + ("…" if len(t) > limit else "")
 
 
 def fmt_date(iso, style="dot"):
@@ -518,28 +518,13 @@ def page_team():
         <div class="form-card" id="apply">
           <p class="kicker">네이버폼</p>
           <h2>상설위원장 지원 · 추천</h2>
-          <p class="form-lead">네이버폼으로 작성을 원하시면 아래 QR코드를 인식해 주세요.</p>
-          <div class="form-qr">
-            <img src="{asset('form-qr.png', depth)}" alt="상설위원장 지원·추천 네이버폼 QR코드" width="220" height="220">
-          </div>
+          <p class="form-lead">네이버폼으로 작성을 원하시면 위의 QR코드를 인식해 주세요.</p>
           <a class="btn btn-primary btn-block" href="{esc(links['naver_form'])}" target="_blank" rel="noopener">네이버폼으로 작성하기</a>
           <p class="form-note">{esc(t['form_note'])}</p>
           <ul class="form-points">
             {points}
           </ul>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section-soft">
-    <div class="wrap team-intro">
-      <img class="team-index-img" src="{asset('committee-index.webp', depth)}" alt="지역위원회 상설위원회·특별위원회·동별협의회 목록" loading="lazy" width="400" height="800">
-      <div>
-        <p class="kicker">함께해 주세요</p>
-        <h2>지역위원회는 상설위원회 · 특별위원회 · 동별협의회로 이루어집니다</h2>
-        <p>조직력을 갖추어 장단기 계획 실현과 지역에 우리의 진심을 보여 줍시다. 지원하거나 추천하고 싶은 분이 있다면 네이버폼으로 남겨 주세요. 위원회는 복수 선택이 가능합니다.</p>
-        <a class="btn btn-outline" href="{esc(links['naver_form'])}" target="_blank" rel="noopener">지원·추천 폼 열기</a>
       </div>
     </div>
   </section>

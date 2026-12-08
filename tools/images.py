@@ -31,7 +31,6 @@ SITE_IMAGES = [
     ("banner-meet.webp", os.path.join(RAW, "uploads__2.jpg"), 1600, 84),
     ("banner-think.webp", os.path.join(RAW, "uploads__3.jpg"), 1600, 84),
     ("banner-team.webp", os.path.join(RAW, "uploads__4.jpg"), 1600, 84),
-    ("committee-index.webp", os.path.join(RAW, "uploads__위원회인덱스01.jpg"), 400, 86),
     ("favicon.png", os.path.join(RAW, "builder__img__config__파비콘3.png"), 0, 0),
 ]
 
