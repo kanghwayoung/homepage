@@ -158,8 +158,8 @@ body.nav-open .nav-toggle span:nth-child(3) { transform: translateY(-6.4px) rota
 .hero-shade {
   position: absolute; inset: 0; z-index: -1;
   background:
-    linear-gradient(105deg, rgba(3, 18, 40, .96) 0%, rgba(4, 36, 76, .88) 42%, rgba(6, 30, 62, .55) 100%),
-    linear-gradient(to top, rgba(3, 16, 34, .92), rgba(3, 16, 34, .25) 55%);
+    linear-gradient(105deg, rgba(2, 13, 30, .97) 0%, rgba(3, 30, 64, .93) 45%, rgba(4, 24, 52, .72) 100%),
+    linear-gradient(to top, rgba(2, 12, 26, .95), rgba(2, 12, 26, .35) 55%);
 }
 .hero-inner {
   display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(260px, .8fr);
@@ -509,7 +509,11 @@ body.nav-open .nav-toggle span:nth-child(3) { transform: translateY(-6.4px) rota
   }
   .hero h1 { margin: 12px 0 18px; }
   .creed { font-size: 16.5px; line-height: 1.9; }
-  .hero-portrait { justify-self: start; width: min(280px, 78%); }
+  .hero-portrait { justify-self: start; width: min(250px, 62%); }
+  .hero-shade {
+    background:
+      linear-gradient(180deg, rgba(2, 13, 30, .96) 0%, rgba(3, 26, 56, .93) 55%, rgba(2, 13, 30, .96) 100%);
+  }
 
   .section { padding: 64px 0; }
   .crew-inner { grid-template-columns: 1fr; }
