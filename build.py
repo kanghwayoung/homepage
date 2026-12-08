@@ -195,6 +195,21 @@ def footer(depth, recent):
 """
 
 
+SECTION_TO_BOARD = {"316": "notice", "325": "lets", "327": "meet", "381": "think"}
+
+
+def rewrite_old_links(text, depth):
+    """옛 홈페이지 내부 주소(/board/view/{id}/{section})를 새 주소로 바꾼다."""
+    def repl(m):
+        pid, section = m.group(1), m.group(2)
+        board = SECTION_TO_BOARD.get(section)
+        if not board:
+            return m.group(0)
+        return f"{up(depth)}{board}/{pid}.html"
+
+    return re.sub(r"https?://(?:www\.)?kanghwayoung\.com/board/view/(\d+)/(\d+)", repl, text)
+
+
 def resolve_body(body, depth):
     """본문 이미지 경로 → 로컬 에셋, 유튜브 임베드 감싸기, 지연 로딩."""
     def img(m):
@@ -215,6 +230,7 @@ def resolve_body(body, depth):
         return whole
 
     out = re.sub(r'<img[^>]*src="([^"]+)"', img, body)
+    out = rewrite_old_links(out, depth)
     out = re.sub(r"<iframe([^>]*)></iframe>", lambda m: f'<div class="video-frame"><iframe{m.group(1)} loading="lazy"></iframe></div>', out)
     return out.strip()
 
