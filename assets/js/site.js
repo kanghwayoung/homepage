@@ -23,10 +23,12 @@
 
   // 스크롤 상태
   var header = document.getElementById("siteHeader");
+  var headerBar = document.getElementById("headerBar");
   var toTop = document.getElementById("toTop");
   function onScroll() {
     var y = window.scrollY || window.pageYOffset;
     if (header) header.classList.toggle("is-scrolled", y > 8);
+    if (headerBar) headerBar.classList.toggle("is-scrolled", y > 8);
     if (toTop) toTop.classList.toggle("is-on", y > 600);
   }
   window.addEventListener("scroll", onScroll, { passive: true });

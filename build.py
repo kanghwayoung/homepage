@@ -108,12 +108,18 @@ def header(depth, active):
     nav = "\n        ".join(items)
     return f"""
 <header class="site-header" id="siteHeader">
+  <div class="header-top">
+    <div class="wrap header-top-inner">
+      <a class="brand" href="{url_for('', depth)}" aria-label="{esc(SITE['site_name'])} 홈">
+        <img class="brand-mark" src="{asset('logo-original.png', depth)}" alt="" width="300" height="200">
+      </a>
+    </div>
+  </div>
+</header>
+<div class="header-bar" id="headerBar">
   <div class="wrap header-inner">
-    <a class="brand" href="{url_for('', depth)}" aria-label="{esc(SITE['site_name'])} 홈">
-      <img class="brand-mark" src="{asset('logo-original.png', depth)}" alt="" width="300" height="200">
-    </a>
     <nav class="nav" id="siteNav" aria-label="주 메뉴">
-        {nav}
+      {nav}
     </nav>
     <div class="header-actions">
       <a class="btn btn-primary btn-sm" href="{esc(SITE['links']['join'])}" target="_blank" rel="noopener">입당하기</a>
@@ -125,7 +131,7 @@ def header(depth, active):
       </button>
     </div>
   </div>
-</header>
+</div>
 <main id="main">
 """
 
@@ -160,7 +166,6 @@ def footer(depth):
 <footer class="site-footer">
   <div class="wrap footer-grid">
     <div class="f-brand">
-      <img class="f-logo" src="{asset('logo-original.png', depth)}" alt="조국혁신당 미추홀구 지역위원회" width="300" height="200">
       <p class="f-note">{esc(SITE['footer_note'])}</p>
       <ul class="f-links">
         <li>
@@ -326,9 +331,7 @@ def page_home(accent=False):
       </div>
     </div>
     <figure class="hero-portrait">
-      <img src="{asset('director-card-600.webp', depth)}"
-           srcset="{asset('director-card-600.webp', depth)} 600w, {asset('director-card-1200.webp', depth)} 1200w"
-           sizes="(max-width: 900px) 300px, (max-width: 1200px) 320px, 320px"
+      <img src="{asset('director-card-300.webp', depth)}"
            alt="지역위원장 강화영" width="300" height="600" fetchpriority="high">
     </figure>
   </div>

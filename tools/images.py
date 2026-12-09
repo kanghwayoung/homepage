@@ -9,7 +9,7 @@ import json
 import os
 import re
 import urllib.parse
-from PIL import Image
+from PIL import Image, ImageEnhance
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -46,9 +46,15 @@ def slug(url):
     return base
 
 
-def save_webp(src, dst, maxw, quality):
+# 이름별 채도 배율(1.0=원본). 히어로 배경은 색조만 빼고 남색·빨강 기운을 약하게 남긴다.
+DESATURATE = {"hero-main.webp": 0.5}
+
+
+def save_webp(src, dst, maxw, quality, color=1.0):
     im = Image.open(src)
     im = im.convert("RGBA") if im.mode in ("P", "LA", "RGBA") else im.convert("RGB")
+    if color != 1.0:
+        im = ImageEnhance.Color(im).enhance(color)
     w, h = im.size
     if maxw and w > maxw:
         im = im.resize((maxw, round(h * maxw / w)), Image.LANCZOS)
@@ -66,21 +72,17 @@ def main():
             with open(src, "rb") as f, open(dst, "wb") as g:
                 g.write(f.read())
         else:
-            save_webp(src, dst, maxw, q)
+            save_webp(src, dst, maxw, q, DESATURATE.get(name, 1.0))
         mapping["site:" + name] = {"path": "assets/img/" + name, "bytes": os.path.getsize(dst)}
         print(f"{name:<26} {os.path.getsize(dst)//1024:>5}KB")
 
-    # 히어로 인물 카드(원본 300×600, 1:2) → 2배(600×1200)·4배(1200×2400) 리샘플 WebP.
-    # 화면 표시가 320×640(CSS px)이라 고해상도 화면에서는 원본만으로 모자라다.
+    # 히어로 인물 카드(원본 300×600, 1:2): 표시 크기가 300×600이라 확대하지 않고 1:1로 쓴다.
     card_src = os.path.join(SRC, "director-card-300x600-2026-12-09.jpg")
     card_im = Image.open(card_src).convert("RGB")
-    card_base = card_im.resize((600, 1200), Image.LANCZOS)
-    for name, img in (("director-card-600.webp", card_base),
-                      ("director-card-1200.webp", card_base.resize((1200, 2400), Image.LANCZOS))):
-        dst = os.path.join(OUT, name)
-        img.save(dst, "WEBP", quality=88, method=6)
-        mapping["site:" + name] = {"path": "assets/img/" + name, "bytes": os.path.getsize(dst), "size": img.size}
-        print(f"{name:<26} {img.size[0]}x{img.size[1]:<6} {os.path.getsize(dst)//1024:>5}KB")
+    dst = os.path.join(OUT, "director-card-300.webp")
+    card_im.save(dst, "WEBP", quality=90, method=6)
+    mapping["site:director-card-300.webp"] = {"path": "assets/img/director-card-300.webp", "bytes": os.path.getsize(dst), "size": card_im.size}
+    print(f"{'director-card-300.webp':<26} {card_im.size[0]}x{card_im.size[1]:<6} {os.path.getsize(dst)//1024:>5}KB")
 
     # 헤더용 로고 마크(파란 블록만 잘라내기: 원본 300x200 중 y 9~124, x 20~278)
     logo_src = os.path.join(RAW, "uploads__로고.jpg")
