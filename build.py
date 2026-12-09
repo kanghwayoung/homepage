@@ -110,7 +110,7 @@ def header(depth, active):
 <header class="site-header" id="siteHeader">
   <div class="wrap header-inner">
     <a class="brand" href="{url_for('', depth)}" aria-label="{esc(SITE['site_name'])} 홈">
-      <img class="brand-mark" src="{asset('logo-mark.png', depth)}" alt="" width="258" height="115">
+      <img class="brand-mark" src="{asset('logo-original.png', depth)}" alt="" width="300" height="200">
     </a>
     <nav class="nav" id="siteNav" aria-label="주 메뉴">
         {nav}
@@ -130,7 +130,7 @@ def header(depth, active):
 """
 
 
-def footer(depth, recent):
+def footer(depth):
     menus = "\n      ".join(
         f'<li><a href="{url_for(m["path"], depth)}">{esc(m["ko"])}</a></li>' for m in SITE["menus"]
     )
@@ -155,15 +155,12 @@ def footer(depth, recent):
 
     ch = channel_list(party_channels)
     ch_chair = channel_list(chair_channels)
-    recent_html = "\n        ".join(
-        f'<li><a href="{up(depth)}{p["board"]}/{p["id"]}.html">{esc(p["title"])}</a></li>' for p in recent
-    )
     return f"""
 </main>
 <footer class="site-footer">
   <div class="wrap footer-grid">
     <div class="f-brand">
-      <img class="f-logo" src="{asset('logo-mark.png', depth)}" alt="조국혁신당" width="258" height="115">
+      <img class="f-logo" src="{asset('logo-original.png', depth)}" alt="조국혁신당 미추홀구 지역위원회" width="300" height="200">
       <p class="f-note">{esc(SITE['footer_note'])}</p>
       <ul class="f-links">
         <li>
@@ -185,7 +182,7 @@ def footer(depth, recent):
       {menus}
       </ul>
     </div>
-    <div class="f-col">
+    <div class="f-col f-col-channels">
       <p class="f-title">채널</p>
       <ul>
       {ch}
@@ -193,12 +190,6 @@ def footer(depth, recent):
       <p class="f-title f-title-sub">지역위원장</p>
       <ul>
       {ch_chair}
-      </ul>
-    </div>
-    <div class="f-col f-recent">
-      <p class="f-title">최근 글</p>
-      <ul class="f-recent-list">
-        {recent_html}
       </ul>
     </div>
   </div>
@@ -335,7 +326,10 @@ def page_home(accent=False):
       </div>
     </div>
     <figure class="hero-portrait">
-      <img src="{asset('director-square.webp', depth)}" alt="지역위원장 강화영" width="1200" height="1200" fetchpriority="high">
+      <img src="{asset('director-card-1400.webp', depth)}"
+           srcset="{asset('director-card-700.webp', depth)} 700w, {asset('director-card-1400.webp', depth)} 1400w"
+           sizes="(max-width: 900px) 240px, 660px"
+           alt="지역위원장 강화영" width="1400" height="1400" fetchpriority="high">
     </figure>
   </div>
 </section>
@@ -403,7 +397,7 @@ def page_home(accent=False):
     recent = POSTS[:4]
     cls = "page-home accent-pink" if accent else "page-home"
     return head("", SITE["description"], depth, "", body_class=cls,
-                force_noindex=accent) + header(depth, "home") + body + footer(depth, recent)
+                force_noindex=accent) + header(depth, "home") + body + footer(depth)
 
 
 def page_board(board):
@@ -469,7 +463,7 @@ def page_board(board):
   </section>
 """
     return head(menu["ko"], menu["desc"], depth, menu["path"], banner_map.get(board, "hero-main.webp"),
-                body_class=f"page-{board}") + header(depth, board) + body + footer(depth, POSTS[:4])
+                body_class=f"page-{board}") + header(depth, board) + body + footer(depth)
 
 
 def page_post(p):
@@ -520,7 +514,7 @@ def page_post(p):
     if p["thumb"] and p["thumb"] in IMAGES:
         og = os.path.basename(IMAGES[p["thumb"]]["path"])
     return head(p["title"], desc, depth, f"{menu['path']}{p['id']}.html", og,
-                body_class=f"page-{board}") + header(depth, board) + body + footer(depth, POSTS[:4])
+                body_class=f"page-{board}") + header(depth, board) + body + footer(depth)
 
 
 def page_team():
@@ -566,7 +560,7 @@ def page_team():
   </section>
 """
     return head("TEAM", "조국혁신당 미추홀구 지역위원회 상설위원회·특별위원회·동별협의회 안내와 지원·추천 폼.",
-                depth, "team/", "banner-team.webp", body_class="page-team") + header(depth, "team") + body + footer(depth, POSTS[:4])
+                depth, "team/", "banner-team.webp", body_class="page-team") + header(depth, "team") + body + footer(depth)
 
 
 def page_search():
@@ -590,7 +584,7 @@ def page_search():
   </section>
 """
     return head("검색", "지역위원회 홈페이지 글 검색", depth, "search/", "hero-main.webp",
-                body_class="page-search") + header(depth, "") + body + footer(depth, POSTS[:4])
+                body_class="page-search") + header(depth, "") + body + footer(depth)
 
 
 def page_404():
@@ -608,7 +602,7 @@ def page_404():
     </div>
   </section>
 """
-    return head("페이지를 찾을 수 없습니다", "404", depth, "404.html") + header(depth, "") + body + footer(depth, POSTS[:4])
+    return head("페이지를 찾을 수 없습니다", "404", depth, "404.html") + header(depth, "") + body + footer(depth)
 
 
 def write(path, content):
