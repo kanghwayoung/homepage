@@ -63,6 +63,22 @@
   "path": "assets/img/logo-mark.png",
   "bytes": 23206
  },
+ "site:director-card-600.webp": {
+  "path": "assets/img/director-card-600.webp",
+  "bytes": 40216,
+  "size": [
+   600,
+   1200
+  ]
+ },
+ "site:director-card-1024.webp": {
+  "path": "assets/img/director-card-1024.webp",
+  "bytes": 67328,
+  "size": [
+   1024,
+   2048
+  ]
+ },
  "/builder/img/board/1794736635_e37b5fd4d6ed3f36fde0.jpg": {
   "path": "assets/img/1794736635_e37b5fd4d6ed3f36fde0.webp",
   "bytes": 106514,

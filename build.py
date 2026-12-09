@@ -170,6 +170,7 @@ def footer(depth):
       <ul class="f-links">
         <li>
           <a class="f-link" href="{esc(links['monthly'])}" target="_blank" rel="noopener">
+            <img class="f-link-mark" src="{asset('michu-mark.webp', depth)}" alt="월간 미추" width="44" height="44">
             <span class="f-link-name">월간 미추 보기</span><span class="f-link-ico" aria-hidden="true">↗</span>
           </a>
         </li>
@@ -192,7 +193,9 @@ def footer(depth):
       <ul>
       {ch}
       </ul>
-      <p class="f-title f-title-sub">지역위원장</p>
+    </div>
+    <div class="f-col f-col-chair">
+      <p class="f-title">지역위원장</p>
       <ul>
       {ch_chair}
       </ul>
@@ -331,7 +334,9 @@ def page_home(accent=False):
       </div>
     </div>
     <figure class="hero-portrait">
-      <img src="{asset('director-card-300.webp', depth)}"
+      <img src="{asset('director-card-600.webp', depth)}"
+           srcset="{asset('director-card-600.webp', depth)} 600w, {asset('director-card-1024.webp', depth)} 1024w"
+           sizes="300px"
            alt="지역위원장 강화영" width="300" height="600" fetchpriority="high">
     </figure>
   </div>

@@ -76,13 +76,17 @@ def main():
         mapping["site:" + name] = {"path": "assets/img/" + name, "bytes": os.path.getsize(dst)}
         print(f"{name:<26} {os.path.getsize(dst)//1024:>5}KB")
 
-    # 히어로 인물 카드(원본 300×600, 1:2): 표시 크기가 300×600이라 확대하지 않고 1:1로 쓴다.
-    card_src = os.path.join(SRC, "director-card-300x600-2026-12-09.jpg")
+    # 히어로 인물 카드(원본 1024×2048, 1:2): 표시 크기는 CSS 300×600 그대로 두고
+    # 화질용으로 2배본 600×1200과 원본급 1024×2048 두 벌을 만든다(srcset).
+    card_src = os.path.join(SRC, "director-card-1024x2048-2026-12-09.jpg")
     card_im = Image.open(card_src).convert("RGB")
-    dst = os.path.join(OUT, "director-card-300.webp")
-    card_im.save(dst, "WEBP", quality=90, method=6)
-    mapping["site:director-card-300.webp"] = {"path": "assets/img/director-card-300.webp", "bytes": os.path.getsize(dst), "size": card_im.size}
-    print(f"{'director-card-300.webp':<26} {card_im.size[0]}x{card_im.size[1]:<6} {os.path.getsize(dst)//1024:>5}KB")
+    for name, w, q in (("director-card-600.webp", 600, 88), ("director-card-1024.webp", 1024, 82)):
+        im = card_im.resize((w, round(card_im.size[1] * w / card_im.size[0])), Image.LANCZOS) \
+            if card_im.size[0] != w else card_im.copy()
+        dst = os.path.join(OUT, name)
+        im.save(dst, "WEBP", quality=q, method=6)
+        mapping["site:" + name] = {"path": "assets/img/" + name, "bytes": os.path.getsize(dst), "size": im.size}
+        print(f"{name:<26} {im.size[0]}x{im.size[1]:<6} {os.path.getsize(dst)//1024:>5}KB")
 
     # 헤더용 로고 마크(파란 블록만 잘라내기: 원본 300x200 중 y 9~124, x 20~278)
     logo_src = os.path.join(RAW, "uploads__로고.jpg")
