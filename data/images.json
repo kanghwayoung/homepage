@@ -3,10 +3,6 @@
   "path": "assets/img/hero-main.webp",
   "bytes": 318388
  },
- "site:director.webp": {
-  "path": "assets/img/director.webp",
-  "bytes": 77022
- },
  "site:michu-crew.webp": {
   "path": "assets/img/michu-crew.webp",
   "bytes": 45140
@@ -58,10 +54,6 @@
  "site:favicon.png": {
   "path": "assets/img/favicon.png",
   "bytes": 1800
- },
- "site:logo-mark.png": {
-  "path": "assets/img/logo-mark.png",
-  "bytes": 23206
  },
  "site:director-card-600.webp": {
   "path": "assets/img/director-card-600.webp",

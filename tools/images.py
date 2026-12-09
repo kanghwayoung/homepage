@@ -20,7 +20,6 @@ OUT = os.path.join(ROOT, "assets", "img")
 # 메인/서브 페이지에 쓰는 고정 이미지: (출력이름, 원본경로, 최대폭, 품질)
 SITE_IMAGES = [
     ("hero-main.webp", os.path.join(SRC, "main.jpg"), 2048, 82),
-    ("director.webp", os.path.join(SRC, "고01.jpg"), 1100, 82),
     ("michu-crew.webp", os.path.join(SRC, "001.jpg"), 900, 84),
     ("pinwheel.webp", os.path.join(SRC, "002.jpg"), 900, 84),
     ("join-card.webp", os.path.join(RAW, "uploads__h400.jpg"), 900, 84),
@@ -87,13 +86,6 @@ def main():
         im.save(dst, "WEBP", quality=q, method=6)
         mapping["site:" + name] = {"path": "assets/img/" + name, "bytes": os.path.getsize(dst), "size": im.size}
         print(f"{name:<26} {im.size[0]}x{im.size[1]:<6} {os.path.getsize(dst)//1024:>5}KB")
-
-    # 헤더용 로고 마크(파란 블록만 잘라내기: 원본 300x200 중 y 9~124, x 20~278)
-    logo_src = os.path.join(RAW, "uploads__로고.jpg")
-    im = Image.open(logo_src).convert("RGB").crop((20, 9, 278, 124))
-    im.save(os.path.join(OUT, "logo-mark.png"), optimize=True)
-    mapping["site:logo-mark.png"] = {"path": "assets/img/logo-mark.png", "bytes": os.path.getsize(os.path.join(OUT, "logo-mark.png"))}
-    print(f"{'logo-mark.png':<26} {os.path.getsize(os.path.join(OUT, 'logo-mark.png'))//1024:>5}KB")
 
     posts = json.load(open(os.path.join(ROOT, "data", "posts.json"), encoding="utf-8"))
     urls = set()
