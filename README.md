@@ -1,8 +1,5 @@
 # 조국혁신당 미추홀구 지역위원회 홈페이지
 
-미리보기: https://kanghwayoung.github.io/homepage/  
-도메인 이전 절차: [MIGRATION.md](MIGRATION.md)
-
 `build.py` 로 생성하는 정적 사이트입니다. 손으로 고치지 말고 데이터를 고친 뒤 다시 빌드하세요.
 
 - `data/site.json` — 사이트 설정·메뉴·소개 문구·링크

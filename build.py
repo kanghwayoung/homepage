@@ -71,9 +71,9 @@ def pad2(n):
 
 # ─────────────────────────── 공통 조각 ───────────────────────────
 
-def head(title, desc, depth, canonical_path, og_image="hero-main.webp", body_class=""):
+def head(title, desc, depth, canonical_path, og_image="hero-main.webp", body_class="", force_noindex=False):
     t = title + " · " + SITE["site_name"] if title else SITE["site_name"]
-    robots = '<meta name="robots" content="noindex, nofollow">' if SITE["preview"] else '<meta name="robots" content="index, follow">'
+    robots = '<meta name="robots" content="noindex, nofollow">' if (SITE["preview"] or force_noindex) else '<meta name="robots" content="index, follow">'
     return f"""<!doctype html>
 <html lang="ko">
 <head>
@@ -111,10 +111,6 @@ def header(depth, active):
   <div class="wrap header-inner">
     <a class="brand" href="{url_for('', depth)}" aria-label="{esc(SITE['site_name'])} 홈">
       <img class="brand-mark" src="{asset('logo-mark.png', depth)}" alt="" width="258" height="115">
-      <span class="brand-text">
-        <span class="brand-party">조국혁신당</span>
-        <span class="brand-local">미추홀구 지역위원회</span>
-      </span>
     </a>
     <nav class="nav" id="siteNav" aria-label="주 메뉴">
         {nav}
@@ -139,17 +135,26 @@ def footer(depth, recent):
         f'<li><a href="{url_for(m["path"], depth)}">{esc(m["ko"])}</a></li>' for m in SITE["menus"]
     )
     links = SITE["links"]
-    channels = [
+    party_channels = [
         ("입당하기", links["join"]),
         ("조국혁신당", links["party"]),
         ("불싸조TV", links["youtube_party"]),
-        ("개인 유튜브", links["youtube_personal"]),
-        ("네이버 블로그", links["blog"]),
         ("당원 소통방", links["kakao_open"]),
     ]
-    ch = "\n      ".join(
-        f'<li><a href="{esc(u)}" target="_blank" rel="noopener">{esc(n)}</a></li>' for n, u in channels
-    )
+    chair_channels = [
+        ("유튜브", links["youtube_personal"]),
+        ("페이스북", links["facebook"]),
+        ("인스타그램", links["instagram"]),
+        ("네이버 블로그", links["blog"]),
+    ]
+
+    def channel_list(items):
+        return "\n      ".join(
+            f'<li><a href="{esc(u)}" target="_blank" rel="noopener">{esc(n)}</a></li>' for n, u in items
+        )
+
+    ch = channel_list(party_channels)
+    ch_chair = channel_list(chair_channels)
     recent_html = "\n        ".join(
         f'<li><a href="{up(depth)}{p["board"]}/{p["id"]}.html">{esc(p["title"])}</a></li>' for p in recent
     )
@@ -158,11 +163,21 @@ def footer(depth, recent):
 <footer class="site-footer">
   <div class="wrap footer-grid">
     <div class="f-brand">
-      <div class="f-brand-row">
-        <img class="f-logo" src="{asset('logo-mark.png', depth)}" alt="조국혁신당" width="258" height="115">
-        <span class="f-brand-text"><span>조국혁신당</span><strong>미추홀구 지역위원회</strong></span>
-      </div>
+      <img class="f-logo" src="{asset('logo-mark.png', depth)}" alt="조국혁신당" width="258" height="115">
       <p class="f-note">{esc(SITE['footer_note'])}</p>
+      <ul class="f-links">
+        <li>
+          <a class="f-link" href="{esc(links['monthly'])}" target="_blank" rel="noopener">
+            <span class="f-link-name">월간 미추 보기</span><span class="f-link-ico" aria-hidden="true">↗</span>
+          </a>
+        </li>
+        <li>
+          <a class="f-link" href="{esc(links['kakao_channel'])}" target="_blank" rel="noopener">
+            <img class="f-link-mark" src="{asset('michu-mark.webp', depth)}" alt="" width="44" height="44">
+            <span class="f-link-name">카카오톡 채널</span><span class="f-link-ico" aria-hidden="true">↗</span>
+          </a>
+        </li>
+      </ul>
     </div>
     <div class="f-col">
       <p class="f-title">메뉴</p>
@@ -174,6 +189,10 @@ def footer(depth, recent):
       <p class="f-title">채널</p>
       <ul>
       {ch}
+      </ul>
+      <p class="f-title f-title-sub">지역위원장</p>
+      <ul>
+      {ch_chair}
       </ul>
     </div>
     <div class="f-col f-recent">
@@ -273,7 +292,7 @@ def section_head(kicker, title, more_path, depth, more_label="더보기", sub=""
 
 # ─────────────────────────── 페이지 ───────────────────────────
 
-def page_home():
+def page_home(accent=False):
     depth = 0
     by = {b: [p for p in POSTS if p["board"] == b] for b in BOARD_ORDER}
     creed = "<br>".join(esc(x) for x in SITE["creed"])
@@ -316,8 +335,7 @@ def page_home():
       </div>
     </div>
     <figure class="hero-portrait">
-      <img src="{asset('director.webp', depth)}" alt="지역위원장 강화영" width="1100" height="2200" fetchpriority="high">
-      <figcaption>지역위원장 <strong>강화영</strong></figcaption>
+      <img src="{asset('director-square.webp', depth)}" alt="지역위원장 강화영" width="1200" height="1200" fetchpriority="high">
     </figure>
   </div>
 </section>
@@ -383,7 +401,9 @@ def page_home():
 </section>
 """
     recent = POSTS[:4]
-    return head("", SITE["description"], depth, "", body_class="page-home") + header(depth, "home") + body + footer(depth, recent)
+    cls = "page-home accent-pink" if accent else "page-home"
+    return head("", SITE["description"], depth, "", body_class=cls,
+                force_noindex=accent) + header(depth, "home") + body + footer(depth, recent)
 
 
 def page_board(board):
@@ -683,6 +703,7 @@ python3 build.py
 def main():
     print("build:", SITE["url"], "preview" if SITE["preview"] else "live")
     write("index.html", page_home())
+    write("pink.html", page_home(accent=True))
     for b in ["notice", "lets", "meet", "think"]:
         write(f"{b}/index.html", page_board(b))
         for p in [x for x in POSTS if x["board"] == b]:
