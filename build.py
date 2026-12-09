@@ -326,10 +326,10 @@ def page_home(accent=False):
       </div>
     </div>
     <figure class="hero-portrait">
-      <img src="{asset('director-card-1400.webp', depth)}"
-           srcset="{asset('director-card-700.webp', depth)} 700w, {asset('director-card-1400.webp', depth)} 1400w"
-           sizes="(max-width: 900px) 240px, 660px"
-           alt="지역위원장 강화영" width="1400" height="1400" fetchpriority="high">
+      <img src="{asset('director-card-600.webp', depth)}"
+           srcset="{asset('director-card-600.webp', depth)} 600w, {asset('director-card-1200.webp', depth)} 1200w"
+           sizes="(max-width: 900px) 300px, (max-width: 1200px) 320px, 320px"
+           alt="지역위원장 강화영" width="300" height="600" fetchpriority="high">
     </figure>
   </div>
 </section>

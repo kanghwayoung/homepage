@@ -70,6 +70,18 @@ def main():
         mapping["site:" + name] = {"path": "assets/img/" + name, "bytes": os.path.getsize(dst)}
         print(f"{name:<26} {os.path.getsize(dst)//1024:>5}KB")
 
+    # 히어로 인물 카드(원본 300×600, 1:2) → 2배(600×1200)·4배(1200×2400) 리샘플 WebP.
+    # 화면 표시가 320×640(CSS px)이라 고해상도 화면에서는 원본만으로 모자라다.
+    card_src = os.path.join(SRC, "director-card-300x600-2026-12-09.jpg")
+    card_im = Image.open(card_src).convert("RGB")
+    card_base = card_im.resize((600, 1200), Image.LANCZOS)
+    for name, img in (("director-card-600.webp", card_base),
+                      ("director-card-1200.webp", card_base.resize((1200, 2400), Image.LANCZOS))):
+        dst = os.path.join(OUT, name)
+        img.save(dst, "WEBP", quality=88, method=6)
+        mapping["site:" + name] = {"path": "assets/img/" + name, "bytes": os.path.getsize(dst), "size": img.size}
+        print(f"{name:<26} {img.size[0]}x{img.size[1]:<6} {os.path.getsize(dst)//1024:>5}KB")
+
     # 헤더용 로고 마크(파란 블록만 잘라내기: 원본 300x200 중 y 9~124, x 20~278)
     logo_src = os.path.join(RAW, "uploads__로고.jpg")
     im = Image.open(logo_src).convert("RGB").crop((20, 9, 278, 124))
