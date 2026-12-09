@@ -471,6 +471,9 @@ body.nav-open .nav-toggle span:nth-child(3) { transform: translateY(-6.4px) rota
 .f-link:hover .f-link-ico { transform: translate(2px, -2px); }
 .f-link-ico { font-size: 13px; transition: transform .18s ease; }
 .f-link-mark { display: block; width: 44px; height: 44px; border-radius: 9px; box-shadow: 0 1px 2px rgba(16, 24, 40, .18); }
+/* 창간 전(2026-12-15)까지 『월간 미추』는 링크가 아닌 안내 문구 — 밑줄·호버 강조 없음 */
+.f-link-static { cursor: default; }
+.f-link-static:hover .f-link-name { text-decoration: none; }
 
 .f-title {
   font-size: 12.5px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase;

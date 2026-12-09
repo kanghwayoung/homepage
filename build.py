@@ -163,6 +163,8 @@ def footer(depth):
 
     ch = channel_list(party_channels)
     ch_chair = channel_list(chair_channels)
+    # 2026-12-15 창간 전: 『월간 미추』는 링크가 아니라 안내 문구로 둔다.
+    # 링크를 되살릴 때의 원래 마크업은 work/magazine-link-restore-2026-12-15.md 참고.
     return f"""
 </main>
 <footer class="site-footer">
@@ -171,10 +173,10 @@ def footer(depth):
       <p class="f-note">{esc(SITE['footer_note'])}</p>
       <ul class="f-links">
         <li>
-          <a class="f-link" href="{esc(links['monthly'])}" target="_blank" rel="noopener">
-            <img class="f-link-mark" src="{asset('michu-mark.webp', depth)}" alt="월간 미추" width="44" height="44">
-            <span class="f-link-name">월간 미추 보기</span><span class="f-link-ico" aria-hidden="true">↗</span>
-          </a>
+          <span class="f-link f-link-static">
+            <img class="f-link-mark" src="{asset('michu-mark.webp', depth)}" alt="" width="44" height="44">
+            <span class="f-link-name">월간 미추 · 12월 15일 창간</span>
+          </span>
         </li>
         <li>
           <a class="f-link" href="{esc(links['kakao_channel'])}" target="_blank" rel="noopener">
