@@ -4,9 +4,9 @@
  "site_en": "Rebuilding Korea Party · Michuhol-gu Regional Committee",
  "description": "조국혁신당 미추홀구 지역위원회 공식 홈페이지입니다.",
  "keywords": "조국혁신당, 미추홀구, 지역위원회, 강화영, 미추크루, 가치하자, 가치만나, 가치생각",
- "url": "https://kanghwayoung.github.io/homepage",
+ "url": "https://kanghwayoung.com",
  "domain": "kanghwayoung.com",
- "preview": true,
+ "preview": false,
  "menus": [
   {
    "key": "home",
@@ -65,7 +65,7 @@
   "blog": "https://blog.naver.com/hwayoung-k",
   "facebook": "https://www.facebook.com/profile.php?id=61583898330990",
   "instagram": "https://www.instagram.com/kanghwayoungdream",
-  "monthly": "https://kanghwayoung.github.io/michu/",
+  "monthly": "https://magazine.kanghwayoung.com/",
   "kakao_channel": "https://pf.kakao.com/_xdYKxmX",
   "kakao_open": "https://open.kakao.com/o/gtXM7IVi",
   "naver_form": "https://form.naver.com/response/G7bLur0gLCCgOFWJTDQg0g",
