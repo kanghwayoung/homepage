@@ -83,6 +83,8 @@ def head(title, desc, depth, canonical_path, og_image="hero-main.webp", body_cla
 <meta name="description" content="{esc(desc)}">
 <meta name="keywords" content="{esc(SITE['keywords'])}">
 <meta name="author" content="{esc(SITE['site_name'])}">
+<meta name="google-site-verification" content="ePry7kT6VJftiw8mS8Sss7jrcvI0BmTjewnPHwSBhy0">
+<meta name="naver-site-verification" content="21f69dd4b27289d44b4db4f668fe07b91a93e7cc">
 {robots}
 <link rel="canonical" href="{esc(abs_url(canonical_path))}">
 <meta property="og:type" content="website">
