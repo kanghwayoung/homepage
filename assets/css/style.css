@@ -526,7 +526,7 @@ body.accent-pink .f-link:hover .f-link-name { text-decoration-color: var(--accen
 
 @media (max-width: 900px) {
   :root { --header-h: 68px; }
-  .brand-mark { height: 44px; }
+  .brand-mark { height: 48px; }
   .nav {
     position: fixed; top: var(--header-h); left: 0; right: 0;
     display: none; flex-direction: column; align-items: stretch; gap: 2px;
