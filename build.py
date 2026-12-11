@@ -25,6 +25,9 @@ BOARD_ORDER = ["notice", "team", "lets", "meet", "think"]
 BUILD_STAMP = datetime.now(KST).strftime("%Y-%m-%d")
 BUILD_VER = datetime.now(KST).strftime("%Y%m%d%H%M")
 
+# Cloudflare Web Analytics — 모든 페이지 </body> 직전에 들어간다.
+ANALYTICS = """<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "53d130d9d09e46b39c6a2bd04a82e6a7"}'></script><!-- End Cloudflare Web Analytics -->"""
+
 
 def up(depth):
     return "../" * depth
@@ -210,6 +213,7 @@ def footer(depth):
 </footer>
 <button class="to-top" id="toTop" aria-label="맨 위로">↑</button>
 <script src="{up(depth)}assets/js/site.js?v={BUILD_VER}" defer></script>
+{ANALYTICS}
 </body>
 </html>
 """
@@ -430,7 +434,6 @@ def page_board(board):
             <span class="row-badge{' is-pin' if p['pinned'] else ''}">{'공지' if p['pinned'] else '소식'}</span>
             <span class="row-title">{esc(p['title'])}</span>
             <time class="row-date" datetime="{p['date'][:10]}">{fmt_date(p['date'], 'full')}</time>
-            <span class="row-views">조회 {p['views']}</span>
           </a>
         </li>""" for p in posts)
         listing = f'<ul class="row-list post-row-list">{rows}\n        </ul>'
@@ -504,7 +507,6 @@ def page_post(p):
       <div class="post-meta">
         <span>{esc(p['writer'] or '관리자')}</span>
         <time datetime="{p['date'][:10]}">{fmt_date(p['date'], 'full')}</time>
-        <span>조회 {p['views']}</span>
       </div>
     </div>
     <div class="wrap-narrow post-body">

@@ -304,7 +304,6 @@ body.nav-open .nav-toggle span:nth-child(3) { transform: translateY(-6.4px) rota
   overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
 .row-date { font-size: 13.5px; color: var(--muted); flex: 0 0 auto; }
-.row-views { font-size: 13px; color: #9AA4B4; flex: 0 0 70px; text-align: right; }
 
 /* ── 페이지 헤드 ───────────────────────────────────────── */
 .page-head { padding: 64px 0 26px; background: linear-gradient(180deg, #F5F8FC, #fff); }
@@ -590,7 +589,6 @@ body.accent-pink .f-link:hover .f-link-name { text-decoration-color: var(--accen
   .row-list a { flex-wrap: wrap; gap: 8px 12px; padding: 16px 4px; }
   .row-title { white-space: normal; flex: 1 1 100%; order: 3; font-size: 15.5px; }
   .row-date { order: 2; }
-  .row-views { order: 4; flex: 0 0 auto; text-align: right; }
 
   .footer-grid { grid-template-columns: 1fr 1fr; gap: 30px 24px; }
   .f-brand { grid-column: 1 / -1; }
