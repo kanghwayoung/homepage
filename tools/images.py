@@ -31,6 +31,8 @@ SITE_IMAGES = [
     ("banner-think.webp", os.path.join(RAW, "uploads__3.jpg"), 1600, 84),
     ("banner-team.webp", os.path.join(RAW, "uploads__4.jpg"), 1600, 84),
     ("favicon.png", os.path.join(RAW, "builder__img__config__파비콘3.png"), 0, 0),
+    # 공지 58 본문 포스터(사용자 원본 895×1120): 원본 해상도 그대로, 화질 92
+    ("notice-58-poster.webp", os.path.join(SRC, "notice-58-poster-2026-12-11.jpg"), 0, 92),
 ]
 
 

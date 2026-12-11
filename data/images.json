@@ -838,5 +838,13 @@
    800,
    360
   ]
+ },
+ "site:notice-58-poster.webp": {
+  "path": "assets/img/notice-58-poster.webp",
+  "bytes": 81606,
+  "size": [
+   895,
+   1120
+  ]
  }
 }
