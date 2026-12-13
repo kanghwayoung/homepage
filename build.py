@@ -182,7 +182,7 @@ def footer(depth):
         <li>
           <a class="f-link" href="{esc(links['kakao_channel'])}" target="_blank" rel="noopener">
             <img class="f-link-mark" src="{asset('michu-mark.webp', depth)}" alt="" width="44" height="44">
-            <span class="f-link-name">카카오톡 채널</span><span class="f-link-ico" aria-hidden="true">↗</span>
+            <span class="f-link-name">카카오톡 채널 추가 · 월간 미추 구독</span><span class="f-link-ico" aria-hidden="true">↗</span>
           </a>
         </li>
       </ul>
