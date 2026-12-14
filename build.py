@@ -575,6 +575,68 @@ def page_team():
                 depth, "team/", "banner-team.webp", body_class="page-team") + header(depth, "team") + body + footer(depth)
 
 
+def page_michu():
+    """월간 미추 — 3×3 잡지 표지 선반.
+
+    data/site.json 의 michu_issues 를 그대로 읽어 칸을 만든다.
+    발간된 호는 cover·url 을 채우고 status 를 published 로, 아직 나오지 않은 호는
+    status 를 planned 로 두면 빈 표지 틀이 된다. 새 호가 나오면 배열 끝에 한 칸 더한다.
+    """
+    depth = 1
+    menu = next(m for m in SITE["menus"] if m["key"] == "michu")
+    cells = []
+    for it in SITE["michu_issues"]:
+        title = f"{it['year']}년 {it['month']}월호"
+        if it["label"]:
+            title += f" · {it['label']}"
+        vol = f"Vol.{it['vol']}"
+        if it["status"] == "published" and it["cover"]:
+            cells.append(f"""
+      <a class="issue" href="{esc(it['url'])}" target="_blank" rel="noopener">
+        <div class="issue-cover">
+          <img src="{asset(it['cover'], depth)}" alt="월간 미추 {esc(title)} 표지" width="900" height="1200" loading="lazy" decoding="async">
+        </div>
+        <div class="issue-meta">
+          <p class="issue-vol">{esc(vol)}</p>
+          <h2 class="issue-title">{esc(title)}</h2>
+          <p class="issue-date">{esc(it['date'])} 창간</p>
+        </div>
+      </a>""")
+        else:
+            cells.append(f"""
+      <div class="issue is-planned">
+        <div class="issue-cover issue-cover-blank" aria-hidden="true">
+          <span class="blank-vol">{esc(vol)}</span>
+          <span class="blank-mark">MICHU</span>
+          <span class="blank-date">{esc(it['date'])}</span>
+        </div>
+        <div class="issue-meta">
+          <p class="issue-vol">{esc(vol)}</p>
+          <h2 class="issue-title">{esc(title)}</h2>
+          <p class="issue-date">{esc(it['date'])} 발행 예정</p>
+        </div>
+      </div>""")
+    grid = "".join(cells)
+    body = f"""
+  <section class="page-head">
+    <div class="wrap">
+      <p class="kicker">{esc(menu['en'])}</p>
+      <h1>{esc(menu.get('h1') or menu['ko'])}</h1>
+      <p class="lede">{esc(menu['desc'])}</p>
+    </div>
+  </section>
+  <section class="section michu-section">
+    <div class="wrap">
+      <div class="michu-grid">{grid}
+      </div>
+      <p class="michu-note">표지를 누르면 그 호가 열립니다. 매달 한 호씩 발행합니다.</p>
+    </div>
+  </section>
+"""
+    return head("월간 미추", menu["desc"], depth, menu["path"], "michu-vol01.webp",
+                body_class="page-michu") + header(depth, "michu") + body + footer(depth)
+
+
 def page_search():
     depth = 1
     body = """
@@ -715,6 +777,7 @@ def main():
         for p in [x for x in POSTS if x["board"] == b]:
             write(f"{b}/{p['id']}.html", page_post(p))
     write("team/index.html", page_team())
+    write("michu/index.html", page_michu())
     write("search/index.html", page_search())
     write("404.html", page_404())
     build_rss()

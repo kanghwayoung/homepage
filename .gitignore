@@ -3,3 +3,6 @@ src/
 __pycache__/
 tools/__pycache__/
 .DS_Store
+
+# 표지·화면 확인용 임시 산출물 (표지 webp 는 assets/img 에 커밋한다)
+tools/_*

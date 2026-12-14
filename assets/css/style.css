@@ -316,6 +316,54 @@ body.nav-open .nav-toggle span:nth-child(3) { transform: translateY(-6.4px) rota
   border-radius: 18px; display: block; background: #EAF0F8;
 }
 
+/* ── 월간 미추 표지 선반 (michu/) ─────────────────────────
+   진짜 종이 월간지 표지처럼 3:4 비율·모서리 반듯하게, 그림자만 종이 두께만큼.
+   빈 칸은 다음 호가 들어갈 자리다(글자·테두리만, 그림자 없음). */
+.michu-section { padding-top: 34px; }
+.michu-grid {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 44px 34px;
+}
+.issue { display: block; min-width: 0; }
+.issue-cover {
+  position: relative; aspect-ratio: 3 / 4; overflow: hidden;
+  background: #E7E3DA; border-radius: 2px;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, .10), 0 12px 26px rgba(16, 24, 40, .14);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.issue-cover img { display: block; width: 100%; height: 100%; object-fit: cover; }
+a.issue:hover .issue-cover {
+  transform: translateY(-4px);
+  box-shadow: 0 2px 4px rgba(16, 24, 40, .12), 0 22px 42px rgba(16, 24, 40, .20);
+}
+.issue-meta { margin-top: 15px; }
+.issue-vol {
+  font-size: 11.5px; font-weight: 500; letter-spacing: .18em;
+  text-transform: uppercase; color: var(--magenta);
+}
+.issue-title { margin-top: 5px; font-size: 17px; font-weight: 400; letter-spacing: -.02em; }
+.issue-date { margin-top: 3px; font-size: 13px; color: var(--muted); }
+
+/* 아직 나오지 않은 호 — 빈 표지 틀 */
+.issue-cover-blank {
+  display: flex; flex-direction: column; justify-content: space-between;
+  padding: 24px 22px; background: #F5F2EA;
+  border: 1px solid #E1DACA; box-shadow: none; color: #9C927F;
+}
+.issue-cover-blank::after {
+  content: ""; position: absolute; inset: 12px; border: 1px solid #E8E2D4;
+}
+.blank-vol { font-size: 13.5px; letter-spacing: .2em; color: #8E8371; }
+.blank-mark {
+  align-self: center; font-size: 12px; letter-spacing: .42em;
+  color: #C2B8A4; text-indent: .42em;
+}
+.blank-date { align-self: flex-end; font-size: 11.5px; letter-spacing: .12em; }
+.is-planned .issue-vol { color: #9C927F; }
+.is-planned .issue-title { color: #5C6270; }
+
+.michu-note { margin-top: 40px; font-size: 13.5px; color: var(--muted); }
+
 .board-section { padding-top: 46px; }
 .board-count { font-size: 14px; color: var(--muted); margin-bottom: 18px; }
 .board-count strong { color: var(--blue); font-weight: 500; }
@@ -524,6 +572,11 @@ body.accent-pink .f-link:hover .f-link-name { text-decoration-color: var(--accen
   .nav-link { padding: 10px 8px; font-size: 14.5px; }
   .header-actions { gap: 4px; }
 }
+/* 메뉴가 7개로 늘어 901~940px에서는 가운데 메뉴가 입당하기·검색과 겹친다. 간격만 더 좁힌다. */
+@media (max-width: 940px) and (min-width: 901px) {
+  .nav { gap: 2px; }
+  .nav-link { padding: 10px 6px; font-size: 14px; }
+}
 
 @media (max-width: 1080px) {
   .feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -597,6 +650,10 @@ body.accent-pink .f-link:hover .f-link-name { text-decoration-color: var(--accen
 
   .page-banner img { aspect-ratio: 16 / 7; border-radius: 14px; }
   .post-body p { font-size: 16.5px; }
+
+  .michu-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 20px; }
+  .issue-title { font-size: 15.5px; }
+  .michu-section { padding-top: 24px; }
 }
 
 @media (max-width: 560px) {
@@ -613,6 +670,14 @@ body.accent-pink .f-link:hover .f-link-name { text-decoration-color: var(--accen
   .post-head { padding-top: 36px; }
   .post-nav { grid-template-columns: 1fr; }
   .crew-media { gap: 12px; }
+  .michu-grid { gap: 26px 14px; }
+  .issue-meta { margin-top: 11px; }
+  .issue-title { font-size: 14.5px; }
+  .issue-date { font-size: 12px; }
+  .issue-cover-blank { padding: 16px 14px; }
+  .issue-cover-blank::after { inset: 8px; }
+  .blank-mark { display: none; }
+  .michu-note { margin-top: 28px; font-size: 12.5px; }
   .footer-grid { grid-template-columns: 1fr; }
   .footer-grid { min-width: 0; }
   .to-top { right: 16px; bottom: 16px; width: 42px; height: 42px; }
