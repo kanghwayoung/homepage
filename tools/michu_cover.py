@@ -18,6 +18,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+os.environ["LD_LIBRARY_PATH"] = "/workspace/sysroot/usr/lib/x86_64-linux-gnu"
+
 HERE = Path(__file__).resolve().parent
 SITE = HERE.parent                      # work/homepage-web
 ROOT = SITE.parent                      # work
@@ -159,7 +161,7 @@ def build_html(h1=38, h2=27):
                      f'<div class="txt"><h2>{title}</h2><p>{sub}</p></div></div>')
     html = HTML_TPL.format(
         serif=FONTS.joinpath("DMSerifDisplay-Regular.ttf"),
-        sans="/usr/share/fonts/pickle-hwp/NotoSansCJKkr-Regular.otf",
+        sans="/usr/share/fonts/pickle-hwp/NotoSansCJKkr-Regular.ttf",
         display=FONTS.joinpath("DMSerifDisplay-Regular.ttf"),
         bg=BG, ink=INK, dim=DIM, pink=PINK, photo=PHOTO,
         wordmark=wordmark(), lines="\n    ".join(lines), h1=h1, h2=h2,
@@ -167,7 +169,7 @@ def build_html(h1=38, h2=27):
     # 한글 제목은 명조(Noto Serif CJK KR)로 — 라틴 전용 DM Serif에는 한글이 없다.
     html = html.replace('font-family: "CoverSerif";', 'font-family: "CoverKr", "CoverSerif";')
     html = html.replace('@font-face { font-family: "CoverSans";',
-                        '@font-face { font-family: "CoverKr"; src: url("file:///usr/share/fonts/pickle-hwp/NotoSerifCJKkr-Regular.otf"); }\n'
+                        '@font-face { font-family: "CoverKr"; src: url("file:///usr/share/fonts/pickle-hwp/NotoSerifCJKkr-Regular.ttf"); }\n'
                         '@font-face { font-family: "CoverSans";')
     HTML.write_text(html, encoding="utf-8")
 
