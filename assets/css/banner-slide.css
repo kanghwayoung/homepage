@@ -168,7 +168,7 @@
 
 .slide--meet { background: linear-gradient(120deg, #FFD400 0%, #FFDE33 100%); }
 .slide--meet .slide-inner { color: var(--bn-navy); }
-.slide--meet .slide-kicker { color: rgba(15, 39, 74, .72); }
+.slide--meet .slide-kicker { color: #0F274A; }
 .slide--meet .slide-title { color: var(--bn-navy); }
 .slide--meet .slide-desc { color: rgba(15, 39, 74, .8); }
 .slide--meet .slide-cta { background: var(--bn-navy); color: #fff; }
