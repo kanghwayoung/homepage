@@ -39,6 +39,79 @@
     });
   }
 
+  // 푸터 위 배너 띠 — 한 줄에 여러 장, 화살표로 옆으로 넘기는 가로 레일
+  Array.prototype.forEach.call(document.querySelectorAll("[data-rail]"), function (rail) {
+    var viewport = rail.querySelector(".promo-viewport");
+    var track = rail.querySelector(".promo-track");
+    var prevBtn = rail.querySelector(".promo-arrow--prev");
+    var nextBtn = rail.querySelector(".promo-arrow--next");
+    if (!viewport || !track) return;
+    var cards = track.children;
+
+    function gap() {
+      var cs = window.getComputedStyle(track);
+      var g = parseFloat(cs.columnGap || cs.gap);
+      return isNaN(g) ? 16 : g;
+    }
+
+    function step() {
+      if (cards.length < 2) return viewport.clientWidth;
+      return cards[1].getBoundingClientRect().left - cards[0].getBoundingClientRect().left;
+    }
+
+    function maxScroll() {
+      return Math.max(0, viewport.scrollWidth - viewport.clientWidth);
+    }
+
+    function update() {
+      var max = maxScroll();
+      var overflow = max > 2;
+      if (prevBtn) prevBtn.hidden = !overflow;
+      if (nextBtn) nextBtn.hidden = !overflow;
+      if (!overflow) return;
+      if (prevBtn) prevBtn.disabled = viewport.scrollLeft <= 2;
+      if (nextBtn) nextBtn.disabled = viewport.scrollLeft >= max - 2;
+    }
+
+    function nudge(dir) {
+      var target = viewport.scrollLeft + dir * step();
+      var max = maxScroll();
+      if (target < 0) target = 0;
+      if (target > max) target = max;
+      viewport.scrollTo({ left: target, behavior: "smooth" });
+    }
+
+    if (prevBtn) prevBtn.addEventListener("click", function () { nudge(-1); });
+    if (nextBtn) nextBtn.addEventListener("click", function () { nudge(1); });
+
+    var scrollTimer = null;
+    viewport.addEventListener("scroll", function () {
+      window.clearTimeout(scrollTimer);
+      scrollTimer = window.setTimeout(update, 90);
+    }, { passive: true });
+
+    rail.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowLeft") { e.preventDefault(); nudge(-1); }
+      if (e.key === "ArrowRight") { e.preventDefault(); nudge(1); }
+    });
+
+    var resizeTimer = null;
+    window.addEventListener("resize", function () {
+      window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(function () {
+        if (viewport.scrollLeft > maxScroll()) viewport.scrollLeft = maxScroll();
+        update();
+      }, 120);
+    });
+
+    // 그림이 늦게 불러와져도 레일 폭이 다시 계산되도록
+    Array.prototype.forEach.call(track.querySelectorAll("img"), function (img) {
+      if (!img.complete) img.addEventListener("load", update, { once: true });
+    });
+
+    update();
+  });
+
   // 검색
   var input = document.getElementById("searchInput");
   if (!input) return;

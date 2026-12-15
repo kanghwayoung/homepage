@@ -127,6 +127,35 @@
       "url": "https://open.kakao.com/o/gtXM7IVi"
     }
   ],
+  "home_shorts": [
+    {
+      "img": "shorts-road2.webp",
+      "title": "미추홀 도로안전 리포트 No.2 — 열선·염수분사·방빙포장",
+      "url": "https://youtube.com/shorts/Gy7rlt6sxBw"
+    },
+    {
+      "img": "shorts-culture-law.webp",
+      "title": "지역문화진흥법 — 제3차 기본계획·5년 주기·미추홀구 조례",
+      "url": "https://youtube.com/shorts/cf_E6zkTWCc"
+    },
+    {
+      "img": "shorts-road1.webp",
+      "title": "미추홀 도로안전 리포트 No.1 — 겨울 아침 빙판길, 그리고 발밑의 땅",
+      "url": "https://youtube.com/shorts/xcK0M-wQiXA"
+    },
+    {
+      "img": "shorts-artist-rights.webp",
+      "title": "예술인의 창작권 — 공제사업·예술활동증명·창작지원",
+      "url": "https://youtube.com/shorts/_c6SiBtMD7Q"
+    }
+  ],
+  "home_banners": [
+    {
+      "title": "홍보배너문의",
+      "note": "(지역당원전용)",
+      "url": "https://open.kakao.com/o/gtXM7IVi"
+    }
+  ],
   "crew": {
     "img1": "michu-crew.webp",
     "img1_alt": "We ♥ Michu MICHU CREW",

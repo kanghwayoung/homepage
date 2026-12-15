@@ -295,6 +295,60 @@ def section_head(kicker, title, more_path, depth, more_label="더보기", sub=""
       </div>"""
 
 
+# ─────────────────────── 푸터 위 2줄 배너 띠 ───────────────────────
+
+def promo_band(depth):
+    """홈 맨 아래(푸터 바로 위) 2줄 배너 레일.
+
+    윗줄 = 카드 쇼츠 링크, 아랫줄 = 홍보배너. 두 줄 모두 한 줄에 여러 개가
+    나란히 보이는 가로 레일이고, 화면보다 많아지면 화살표로 옆으로 넘긴다.
+    섹션 제목은 붙이지 않는다.
+    """
+    shorts = "".join(f"""
+            <a class="promo-card" href="{esc(s['url'])}" target="_blank" rel="noopener">
+              <span class="promo-card-thumb">
+                <img src="{asset(s['img'], depth)}" alt="" width="270" height="480" loading="lazy" decoding="async">
+                <span class="promo-card-play" aria-hidden="true"></span>
+              </span>
+              <span class="promo-card-title">{esc(s['title'])}</span>
+            </a>""" for s in SITE["home_shorts"])
+
+    def banner_card(b):
+        inner = (f'<span class="promo-ad-title">{esc(b["title"])}</span>'
+                 f'<span class="promo-ad-note">{esc(b["note"])}</span>')
+        if b.get("url"):
+            return (f'<a class="promo-card promo-card--ad" href="{esc(b["url"])}"'
+                    f' target="_blank" rel="noopener">{inner}<span class="promo-ad-go" aria-hidden="true">↗</span></a>')
+        return f'<div class="promo-card promo-card--ad">{inner}</div>'
+
+    banners = "".join(banner_card(b) for b in SITE["home_banners"])
+
+    def rail(cards_html, label, count, kind="", desktop=4, tablet=3, mobile=2):
+        """한 줄에 desktop장(태블릿 tablet장, 좁은 화면 mobile장)씩 보이는 가로 레일."""
+        prev = nxt = ""
+        if count > 1:
+            prev = (f'\n      <button class="promo-arrow promo-arrow--prev" type="button" aria-label="이전 {label}">'
+                    '<span aria-hidden="true">‹</span></button>')
+            nxt = (f'\n      <button class="promo-arrow promo-arrow--next" type="button" aria-label="다음 {label}">'
+                   '<span aria-hidden="true">›</span></button>')
+        kind_attr = f' data-kind="{kind}"' if kind else ""
+        cols = (f'--cols:{min(count, desktop)};--cols-t:{min(count, tablet)};'
+                f'--cols-m:{min(count, mobile)}')
+        return f"""
+    <div class="promo-rail" data-rail{kind_attr} style="{cols}" aria-label="{label}">{prev}
+      <div class="promo-viewport">
+        <div class="promo-track">{cards_html}
+        </div>
+      </div>{nxt}
+    </div>"""
+
+    return f"""
+<section class="promo-band" aria-label="쇼츠와 홍보배너">
+  <div class="wrap">{rail(shorts, '쇼츠', len(SITE['home_shorts']), desktop=4, mobile=2)}{rail(banners, '홍보배너', len(SITE['home_banners']), kind='ad', desktop=3, tablet=2, mobile=1)}
+  </div>
+</section>"""
+
+
 # ─────────────────────────── 페이지 ───────────────────────────
 
 def page_home(accent=False):
@@ -407,6 +461,7 @@ def page_home(accent=False):
     </div>
   </div>
 </section>
+{promo_band(depth)}
 """
     recent = POSTS[:4]
     cls = "page-home accent-pink" if accent else "page-home"
