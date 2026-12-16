@@ -91,6 +91,58 @@
   "path": "assets/img/road-safety-no2-shorts-thumb.webp",
   "bytes": 16780
  },
+ "site:localculture-01.webp": {
+  "path": "assets/img/localculture-01.webp",
+  "bytes": 67552
+ },
+ "site:localculture-02.webp": {
+  "path": "assets/img/localculture-02.webp",
+  "bytes": 72502
+ },
+ "site:localculture-03.webp": {
+  "path": "assets/img/localculture-03.webp",
+  "bytes": 80016
+ },
+ "site:issue-2027-01.webp": {
+  "path": "assets/img/issue-2027-01.webp",
+  "bytes": 31354
+ },
+ "site:issue-2027-02.webp": {
+  "path": "assets/img/issue-2027-02.webp",
+  "bytes": 35992
+ },
+ "site:issue-2027-03.webp": {
+  "path": "assets/img/issue-2027-03.webp",
+  "bytes": 41664
+ },
+ "site:issue-2027-04.webp": {
+  "path": "assets/img/issue-2027-04.webp",
+  "bytes": 35726
+ },
+ "site:issue-2027-05.webp": {
+  "path": "assets/img/issue-2027-05.webp",
+  "bytes": 49974
+ },
+ "site:issue-2027-06.webp": {
+  "path": "assets/img/issue-2027-06.webp",
+  "bytes": 46164
+ },
+ "site:issue-2027-07.webp": {
+  "path": "assets/img/issue-2027-07.webp",
+  "bytes": 40256
+ },
+ "site:localculture-thumb.webp": {
+  "path": "assets/img/localculture-thumb.webp",
+  "bytes": 23852
+ },
+ "site:localculture-shorts-thumb.webp": {
+  "path": "assets/img/localculture-shorts-thumb.webp",
+  "bytes": 20196
+ },
+ "site:issue-2027-thumb.webp": {
+  "path": "assets/img/issue-2027-thumb.webp",
+  "bytes": 15434
+ },
  "site:director-card-600.webp": {
   "path": "assets/img/director-card-600.webp",
   "bytes": 40216,

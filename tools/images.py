@@ -45,6 +45,22 @@ SITE_IMAGES = [
     # 목록 썸네일(가로 1144×800 → 800×559), 화질 84
     ("road-safety-no2-thumb.webp", os.path.join(SRC, "road-safety-no2-thumb.jpg"), 800, 84),
     ("road-safety-no2-shorts-thumb.webp", os.path.join(SRC, "road-safety-no2-shorts-thumb.jpg"), 800, 84),
+    # 『월간 미추』 창간호 지역문화진흥법 카드뉴스 3장(원본 1080×1350) → 1000×1250, 화질 86
+    ("localculture-01.webp", os.path.join(SRC, "localculture-01.jpg"), 1000, 86),
+    ("localculture-02.webp", os.path.join(SRC, "localculture-02.jpg"), 1000, 86),
+    ("localculture-03.webp", os.path.join(SRC, "localculture-03.jpg"), 1000, 86),
+    # 『월간 미추』 창간호 2027 미추홀구 예산·현안 카드뉴스 7장(원본 1080×1080 정사각) → 1000×1000, 화질 86
+    ("issue-2027-01.webp", os.path.join(SRC, "issue-2027-01.jpg"), 1000, 86),
+    ("issue-2027-02.webp", os.path.join(SRC, "issue-2027-02.jpg"), 1000, 86),
+    ("issue-2027-03.webp", os.path.join(SRC, "issue-2027-03.jpg"), 1000, 86),
+    ("issue-2027-04.webp", os.path.join(SRC, "issue-2027-04.jpg"), 1000, 86),
+    ("issue-2027-05.webp", os.path.join(SRC, "issue-2027-05.jpg"), 1000, 86),
+    ("issue-2027-06.webp", os.path.join(SRC, "issue-2027-06.jpg"), 1000, 86),
+    ("issue-2027-07.webp", os.path.join(SRC, "issue-2027-07.jpg"), 1000, 86),
+    # 목록 썸네일(가로 1144×800 → 800×559), 화질 84
+    ("localculture-thumb.webp", os.path.join(SRC, "localculture-thumb.jpg"), 800, 84),
+    ("localculture-shorts-thumb.webp", os.path.join(SRC, "localculture-shorts-thumb.jpg"), 800, 84),
+    ("issue-2027-thumb.webp", os.path.join(SRC, "issue-2027-thumb.jpg"), 800, 84),
 ]
 
 
