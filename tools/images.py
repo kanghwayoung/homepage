@@ -33,6 +33,18 @@ SITE_IMAGES = [
     ("favicon.png", os.path.join(RAW, "builder__img__config__파비콘3.png"), 0, 0),
     # 공지 58 본문 포스터(사용자 원본 895×1120): 원본 해상도 그대로, 화질 92
     ("notice-58-poster.webp", os.path.join(SRC, "notice-58-poster-2026-12-11.jpg"), 0, 92),
+    # 미추홀 도로안전 리포트 No.2 카드뉴스 8장(사용자 원본 1080×1350) → 1000×1250, 화질 86
+    ("road-safety-no2-01.webp", os.path.join(SRC, "road-safety-no2-01.jpg"), 1000, 86),
+    ("road-safety-no2-02.webp", os.path.join(SRC, "road-safety-no2-02.jpg"), 1000, 86),
+    ("road-safety-no2-03.webp", os.path.join(SRC, "road-safety-no2-03.jpg"), 1000, 86),
+    ("road-safety-no2-04.webp", os.path.join(SRC, "road-safety-no2-04.jpg"), 1000, 86),
+    ("road-safety-no2-05.webp", os.path.join(SRC, "road-safety-no2-05.jpg"), 1000, 86),
+    ("road-safety-no2-06.webp", os.path.join(SRC, "road-safety-no2-06.jpg"), 1000, 86),
+    ("road-safety-no2-07.webp", os.path.join(SRC, "road-safety-no2-07.jpg"), 1000, 86),
+    ("road-safety-no2-08.webp", os.path.join(SRC, "road-safety-no2-08.jpg"), 1000, 86),
+    # 목록 썸네일(가로 1144×800 → 800×559), 화질 84
+    ("road-safety-no2-thumb.webp", os.path.join(SRC, "road-safety-no2-thumb.jpg"), 800, 84),
+    ("road-safety-no2-shorts-thumb.webp", os.path.join(SRC, "road-safety-no2-shorts-thumb.jpg"), 800, 84),
 ]
 
 

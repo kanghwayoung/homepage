@@ -1,7 +1,7 @@
 {
  "site:hero-main.webp": {
   "path": "assets/img/hero-main.webp",
-  "bytes": 318388
+  "bytes": 308136
  },
  "site:michu-crew.webp": {
   "path": "assets/img/michu-crew.webp",
@@ -43,17 +43,53 @@
   "path": "assets/img/banner-team.webp",
   "bytes": 62414
  },
- "site:committee-index.webp": {
-  "path": "assets/img/committee-index.webp",
-  "bytes": 16026
- },
- "site:logo.jpg": {
-  "path": "assets/img/logo.jpg",
-  "bytes": 9300
- },
  "site:favicon.png": {
   "path": "assets/img/favicon.png",
   "bytes": 1800
+ },
+ "site:notice-58-poster.webp": {
+  "path": "assets/img/notice-58-poster.webp",
+  "bytes": 81606
+ },
+ "site:road-safety-no2-01.webp": {
+  "path": "assets/img/road-safety-no2-01.webp",
+  "bytes": 50328
+ },
+ "site:road-safety-no2-02.webp": {
+  "path": "assets/img/road-safety-no2-02.webp",
+  "bytes": 69178
+ },
+ "site:road-safety-no2-03.webp": {
+  "path": "assets/img/road-safety-no2-03.webp",
+  "bytes": 79116
+ },
+ "site:road-safety-no2-04.webp": {
+  "path": "assets/img/road-safety-no2-04.webp",
+  "bytes": 77180
+ },
+ "site:road-safety-no2-05.webp": {
+  "path": "assets/img/road-safety-no2-05.webp",
+  "bytes": 89136
+ },
+ "site:road-safety-no2-06.webp": {
+  "path": "assets/img/road-safety-no2-06.webp",
+  "bytes": 63412
+ },
+ "site:road-safety-no2-07.webp": {
+  "path": "assets/img/road-safety-no2-07.webp",
+  "bytes": 68386
+ },
+ "site:road-safety-no2-08.webp": {
+  "path": "assets/img/road-safety-no2-08.webp",
+  "bytes": 70102
+ },
+ "site:road-safety-no2-thumb.webp": {
+  "path": "assets/img/road-safety-no2-thumb.webp",
+  "bytes": 19650
+ },
+ "site:road-safety-no2-shorts-thumb.webp": {
+  "path": "assets/img/road-safety-no2-shorts-thumb.webp",
+  "bytes": 16780
  },
  "site:director-card-600.webp": {
   "path": "assets/img/director-card-600.webp",
@@ -837,14 +873,6 @@
   "size": [
    800,
    360
-  ]
- },
- "site:notice-58-poster.webp": {
-  "path": "assets/img/notice-58-poster.webp",
-  "bytes": 81606,
-  "size": [
-   895,
-   1120
   ]
  }
 }
