@@ -187,10 +187,24 @@ def render():
     print("png", OUT_PNG, OUT_PNG.stat().st_size)
 
 
+def register_mapping(size):
+    """표지를 data/images.json 매핑에 올린다 — 공지 본문에서 __IMG__site:michu-vol01.webp__ 로 쓴다."""
+    import json
+    p = SITE / "data" / "images.json"
+    mapping = json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
+    mapping["site:" + OUT_WEBP.name] = {
+        "path": "assets/img/" + OUT_WEBP.name,
+        "bytes": OUT_WEBP.stat().st_size,
+        "size": list(size),
+    }
+    p.write_text(json.dumps(mapping, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
 def to_webp():
     from PIL import Image
     im = Image.open(OUT_PNG).convert("RGB")
     im.save(OUT_WEBP, "WEBP", quality=90, method=6)
+    register_mapping(im.size)
     print("webp", OUT_WEBP, im.size, OUT_WEBP.stat().st_size)
 
 

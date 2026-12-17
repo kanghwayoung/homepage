@@ -107,6 +107,14 @@ def main():
         mapping["site:" + name] = {"path": "assets/img/" + name, "bytes": os.path.getsize(dst)}
         print(f"{name:<26} {os.path.getsize(dst)//1024:>5}KB")
 
+    # Playwright로 그리는 표지(tools/michu_cover.py 산출물)는 원본 jpg가 없어 여기서 다시 뽑지 않고
+    # 이미 있는 assets/img 파일을 그대로 매핑에 올린다(공지 본문에서 __IMG__site:… 로 쓴다).
+    for name, size in (("michu-vol01.webp", (1800, 2400)),):
+        dst = os.path.join(OUT, name)
+        if os.path.exists(dst):
+            mapping["site:" + name] = {"path": "assets/img/" + name, "bytes": os.path.getsize(dst), "size": list(size)}
+            print(f"{name:<26} {size[0]}x{size[1]:<6} {os.path.getsize(dst)//1024:>5}KB (carry)")
+
     # 히어로 인물 카드(원본 1024×2048, 1:2): 표시 크기는 CSS 300×600 그대로 두고
     # 화질용으로 2배본 600×1200과 원본급 1024×2048 두 벌을 만든다(srcset).
     card_src = os.path.join(SRC, "director-card-1024x2048-2026-12-09.jpg")

@@ -930,5 +930,13 @@
  "site:shorts-banmin.webp": {
   "path": "assets/img/shorts-banmin.webp",
   "bytes": 13270
+ },
+ "site:michu-vol01.webp": {
+  "path": "assets/img/michu-vol01.webp",
+  "bytes": 311706,
+  "size": [
+   1800,
+   2400
+  ]
  }
 }
