@@ -279,6 +279,15 @@ def card(p, depth, show_board=True):
       </a>"""
 
 
+def notice_thumb(p, depth):
+    """공지 행 목록에 보여 줄 썸네일(이미지가 등록된 글만)."""
+    entry = IMAGES.get(p.get("thumb") or "")
+    if not entry:
+        return ""
+    return (f'<span class="row-thumb"><img src="{up(depth)}{entry["path"]}" alt="" '
+            f'loading="lazy" decoding="async"></span>')
+
+
 def section_head(kicker, title, more_path, depth, more_label="더보기", sub=""):
     more = ""
     if more_path is not None:
@@ -369,14 +378,18 @@ def page_home(accent=False):
     think_cards = "".join(card(p, depth) for p in by["think"][:3])
     lets_cards = "".join(card(p, depth) for p in by["lets"][:3])
     meet_cards = "".join(card(p, depth) for p in by["meet"][:3])
-    notice_rows = "\n".join(f"""
+    notice_rows = ""
+    for p in by["notice"][:5]:
+        t = notice_thumb(p, depth)
+        notice_rows += f"""
           <li>
-            <a href="{up(depth)}notice/{p['id']}.html">
+            <a href="{up(depth)}notice/{p['id']}.html"{' class="has-thumb"' if t else ''}>
+              {t}
               <span class="row-badge{' is-pin' if p['pinned'] else ''}">{'공지' if p['pinned'] else '소식'}</span>
               <span class="row-title">{esc(p['title'])}</span>
               <time class="row-date" datetime="{p['date'][:10]}">{fmt_date(p['date'])}</time>
             </a>
-          </li>""" for p in by["notice"][:5])
+          </li>"""
 
     crew = SITE["crew"]
     body = f"""
@@ -483,14 +496,18 @@ def page_board(board):
   </div>"""
 
     if board == "notice":
-        rows = "\n".join(f"""
+        rows = ""
+        for p in posts:
+            t = notice_thumb(p, depth)
+            rows += f"""
         <li class="post-row">
-          <a href="{p['id']}.html">
+          <a href="{p['id']}.html"{' class="has-thumb"' if t else ''}>
+            {t}
             <span class="row-badge{' is-pin' if p['pinned'] else ''}">{'공지' if p['pinned'] else '소식'}</span>
             <span class="row-title">{esc(p['title'])}</span>
             <time class="row-date" datetime="{p['date'][:10]}">{fmt_date(p['date'], 'full')}</time>
           </a>
-        </li>""" for p in posts)
+        </li>"""
         listing = f'<ul class="row-list post-row-list">{rows}\n        </ul>'
     elif board == "think":
         items = []

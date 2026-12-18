@@ -63,6 +63,8 @@ SITE_IMAGES = [
     ("localculture-thumb.webp", os.path.join(SRC, "localculture-thumb.jpg"), 800, 84),
     ("localculture-shorts-thumb.webp", os.path.join(SRC, "localculture-shorts-thumb.jpg"), 800, 84),
     ("issue-2027-thumb.webp", os.path.join(SRC, "issue-2027-thumb.jpg"), 800, 84),
+    # 공지 68 「모아모아 더 혁신」 썸네일 — 플랫폼 og:image 원본(1200×630 PNG) 그대로, 화질 90
+    ("themore-20261218.webp", os.path.join(SRC, "themore-20261218.png"), 0, 90),
 ]
 
 

@@ -304,6 +304,11 @@ body.nav-open .nav-toggle span:nth-child(3) { transform: translateY(-6.4px) rota
   overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
 .row-date { font-size: 13.5px; color: var(--muted); flex: 0 0 auto; }
+.row-thumb {
+  flex: 0 0 auto; width: 168px; aspect-ratio: 16 / 9; border-radius: 10px;
+  overflow: hidden; background: #EEF1F6;
+}
+.row-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
 
 /* ── 페이지 헤드 ───────────────────────────────────────── */
 .page-head { padding: 64px 0 26px; background: linear-gradient(180deg, #F5F8FC, #fff); }
@@ -761,6 +766,7 @@ body.accent-pink .f-link:hover .f-link-name { text-decoration-color: var(--accen
   .row-list a { flex-wrap: wrap; gap: 8px 12px; padding: 16px 4px; }
   .row-title { white-space: normal; flex: 1 1 100%; order: 3; font-size: 15.5px; }
   .row-date { order: 2; }
+  .row-list a.has-thumb .row-thumb { width: 108px; border-radius: 8px; }
 
   .footer-grid { grid-template-columns: 1fr 1fr; gap: 30px 24px; }
   .f-brand { grid-column: 1 / -1; }
