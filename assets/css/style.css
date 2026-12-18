@@ -801,3 +801,10 @@ body.accent-pink .f-link:hover .f-link-name { text-decoration-color: var(--accen
   .footer-grid { min-width: 0; }
   .to-top { right: 16px; bottom: 16px; width: 42px; height: 42px; }
 }
+
+/* 가치생각 — 썸네일이 없는 텍스트 칼럼은 빈 썸네일 칸을 두지 않는다 */
+.editorial-thumb:empty { display: none; }
+.editorial-link:has(.editorial-thumb:empty),
+.editorial-item:nth-child(even) .editorial-link:has(.editorial-thumb:empty) {
+  grid-template-columns: minmax(0, 1fr); gap: 0;
+}
