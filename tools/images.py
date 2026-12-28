@@ -65,6 +65,11 @@ SITE_IMAGES = [
     ("issue-2027-thumb.webp", os.path.join(SRC, "issue-2027-thumb.jpg"), 800, 84),
     # 공지 68 「모아모아 더 혁신」 썸네일 — 플랫폼 og:image 원본(1200×630 PNG) 그대로, 화질 90
     ("themore-20261218.webp", os.path.join(SRC, "themore-20261218.png"), 0, 90),
+    # 가치만나 12월 시당 송년모임 사진 4장(2026-12-26) — 원본 해상도 그대로(2048×1365·1153×2048), 화질 90
+    ("meet-20261226-year-end-cake-cut.webp", os.path.join(SRC, "meet-20261226-year-end-cake-cut.jpg"), 0, 90),
+    ("meet-20261226-year-end-cake.webp", os.path.join(SRC, "meet-20261226-year-end-cake.jpg"), 0, 90),
+    ("meet-20261226-year-end-member-1.webp", os.path.join(SRC, "meet-20261226-year-end-member-1.jpg"), 0, 90),
+    ("meet-20261226-year-end-member-2.webp", os.path.join(SRC, "meet-20261226-year-end-member-2.jpg"), 0, 90),
 ]
 
 

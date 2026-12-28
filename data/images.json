@@ -946,5 +946,37 @@
    1200,
    630
   ]
+ },
+ "site:meet-20261226-year-end-cake-cut.webp": {
+  "path": "assets/img/meet-20261226-year-end-cake-cut.webp",
+  "bytes": 432514,
+  "size": [
+   2048,
+   1365
+  ]
+ },
+ "site:meet-20261226-year-end-cake.webp": {
+  "path": "assets/img/meet-20261226-year-end-cake.webp",
+  "bytes": 309958,
+  "size": [
+   1153,
+   2048
+  ]
+ },
+ "site:meet-20261226-year-end-member-1.webp": {
+  "path": "assets/img/meet-20261226-year-end-member-1.webp",
+  "bytes": 535792,
+  "size": [
+   1153,
+   2048
+  ]
+ },
+ "site:meet-20261226-year-end-member-2.webp": {
+  "path": "assets/img/meet-20261226-year-end-member-2.webp",
+  "bytes": 406706,
+  "size": [
+   1153,
+   2048
+  ]
  }
 }
