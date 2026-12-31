@@ -59,6 +59,8 @@ SITE_IMAGES = [
     ("issue-2027-07.webp", os.path.join(SRC, "issue-2027-07.jpg"), 1000, 86),
     # 쇼츠 레일 세로 썸네일(원본 1080×1920 → 270×480), 화질 84
     ("shorts-banmin.webp", os.path.join(SRC, "shorts-banmin.jpg"), 270, 84),
+    # 쇼츠 레일 세로 썸네일 — 2027 새해 인사 쇼츠(Mm8Dfc0FnRk), 원본 1080×1920 → 270×480, 화질 84
+    ("shorts-newyear-2027.webp", os.path.join(SRC, "shorts-newyear-2027.png"), 270, 84),
     # 목록 썸네일(가로 1144×800 → 800×559), 화질 84
     ("localculture-thumb.webp", os.path.join(SRC, "localculture-thumb.jpg"), 800, 84),
     ("localculture-shorts-thumb.webp", os.path.join(SRC, "localculture-shorts-thumb.jpg"), 800, 84),
