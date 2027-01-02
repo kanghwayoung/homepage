@@ -986,5 +986,9 @@
  "site:shorts-democracy-01.webp": {
   "path": "assets/img/shorts-democracy-01.webp",
   "bytes": 21446
+ },
+ "site:shorts-democracy-02.webp": {
+  "path": "assets/img/shorts-democracy-02.webp",
+  "bytes": 14366
  }
 }

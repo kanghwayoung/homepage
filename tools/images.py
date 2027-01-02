@@ -63,6 +63,8 @@ SITE_IMAGES = [
     ("shorts-newyear-2027.webp", os.path.join(SRC, "shorts-newyear-2027.png"), 270, 84),
     # 쇼츠 레일 세로 썸네일 — 「민주주의는 공짜가 아니다 01/72」 쇼츠(fXQzza8IRZA), 원본 1080×1920 → 270×480, 화질 84
     ("shorts-democracy-01.webp", os.path.join(SRC, "shorts-democracy-01.jpg"), 270, 84),
+    # 쇼츠 레일 세로 썸네일 — 「민주주의는 공짜가 아니다 02/72」 쇼츠(DcTCQfcx8RA), 원본 1080×1920 → 270×480, 화질 84
+    ("shorts-democracy-02.webp", os.path.join(SRC, "shorts-democracy-02.jpg"), 270, 84),
     # 목록 썸네일(가로 1144×800 → 800×559), 화질 84
     ("localculture-thumb.webp", os.path.join(SRC, "localculture-thumb.jpg"), 800, 84),
     ("localculture-shorts-thumb.webp", os.path.join(SRC, "localculture-shorts-thumb.jpg"), 800, 84),
